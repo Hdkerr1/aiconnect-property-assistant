@@ -1,4 +1,4 @@
-import { StrictMode, useState } from 'react';
+import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AiConnect } from '@tensorpass/aiconnect';
 import { AiConnectProvider } from '@tensorpass/aiconnect-react';
@@ -17,6 +17,11 @@ function Root() {
     new URLSearchParams(window.location.search).get('lang') === 'hi' ? 'hi' : 'en',
   );
   const hindi = lang === 'hi';
+  // Declare the page language with the toggle, so screen readers (and, once
+  // tensorpass/aiconnect#354 lands, dictation) follow the visitor's language.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   return (
     <AiConnectProvider
       client={client}
